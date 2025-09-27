@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Yuritzy 💜❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: radial-gradient(ellipse at bottom, #0b0c2a 0%, #1b001f 100%);
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+      color: #f5f5f5;
+      text-align: center;
+      padding: 0;
+      position: relative;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(20, 20, 40, 0.8);
+      border-bottom: 2px solid #d16a9e;
+      padding: 15px 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #e89dbb;
+      text-shadow: 3px 3px 12px #000000;
+    }
+
+    .options {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .page-container {
+      margin-top: 100px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .page {
+      display: none;
+      max-width: 80%;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      background: rgba(30, 10, 30, 0.7);
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.9);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      font-weight: bold;
+      box-shadow: 0 0 12px rgba(255,255,255,0.5);
+      transition: transform 0.2s;
+      z-index: 2;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #nextBtn {
+      background-color: #d16a9e;
+      color: white;
+    }
+
+    #yesBtn {
+      background-color: #e89dbb;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: gray;
+      color: white;
+      position: absolute;
+    }
+
+    .pregunta {
+      font-size: 2rem;
+      margin-top: 20px;
+      font-weight: bold;
+      text-shadow: 3px 3px 15px black;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      color: #e89dbb;
+      opacity: 0.8;
+      z-index: 2;
+    }
+
+    .animal {
+      position: absolute;
+      font-size: 30px;
+      animation: floatAnimal linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    @keyframes floatAnimal {
+      0% { transform: translateX(-10vw) translateY(0); }
+      100% { transform: translateX(110vw) translateY(20vh); }
+    }
+
+    .final-message {
+      display: none;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #e89dbb;
+      text-shadow: 3px 3px 15px black;
+      margin-top: 30px;
+      animation: fadeIn 2s ease;
+      z-index: 2;
+    }
+
+    @media (max-width: 430px) {
+      header h1 { font-size: 2rem; }
+      .page { font-size: 1rem; padding: 20px; }
+      .pregunta { font-size: 1.7rem; }
+      button { font-size: 1rem; padding: 12px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <header>
+    <h1>Yuritzy...</h1>
+    <div class="options">
+      <!-- Opciones vacías por ahora -->
+    </div>
+  </header>
+
+  <div class="page-container">
+    <div class="page active"><p>Holaaa...</p></div>
+    <div class="page"><p>¿Cómo andas? Aparte de hermosa como siempre.</p></div>
+    <div class="page"><p>Desde el primer momento en que te vi, supe que había algo especial en ti. Tal vez en ese instante no lo comprendí del todo, pero mi corazón ya lo sabía.</p></div>
+    <div class="page"><p>Con el tiempo pasaron muchas cosas, y fui entendiendo que no fue casualidad haberte conocido. Volverte a ver hizo que reviviera esa sensación que creí olvidada… pero fue al bailar contigo cuando realmente lo sentí: ese momento en que todo alrededor desaparece y solo quedamos tú y yo, y no es necesario que explique lo que sentí cuando me diste la flor, ¿verdad? Jajaja.</p></div>
+    <div class="page"><p>Irte conociendo ha sido como descubrir un libro que no quieres dejar de leer. Cada palabra, cada gesto tuyo, me deja con más ganas de saber quién eres realmente. Y mientras más te conozco, más me convenzo de que quiero quedarme, que quiero ser parte de tu historia… no por un rato, sino por mucho tiempo (toda la vida).</p></div>
+    <div class="page"><p>Incluso el que dejáramos de hablar por un tiempo, y luego volviéramos a encontrarnos, me hizo darme cuenta de algo muy fuerte: lo que siento por ti no desapareció, solo estaba ahí, esperando el momento de volver a surgir. Y cuando resurgió, fue con más fuerza, como si el tiempo no hubiera pasado. Eso me dice que esto que siento no es cualquier cosa… que hay algo real, algo que simplemente no se puede explicar con palabras, pero que se siente con el corazón.</p></div>
+    <div class="page"><p>Aunque la distancia nos separe físicamente, siento tu presencia en cada instante. Tu forma de ser, tu dulzura, tu alegría… han iluminado mi mundo de una forma que nunca imaginé posible. Estás en mis pensamientos, en mis sonrisas y en cada pequeño detalle que me recuerda a ti.</p></div>
+    <div class="page"><p>Eres esa persona que me inspira a ser mejor, la que me hace soñar, reír y desear construir algo verdadero. Siento que todo encaja cuando estoy contigo, incluso a través de una pantalla. Y sé, con el corazón, que en un futuro estaremos muy cerca, más unidos que nunca… y que jamás volveremos a estar lejos el uno del otro.</p></div>
+    <div class="page"><p>Por eso hoy, con todo mi corazón, quiero hacerte una pregunta que me llena de emoción, de ilusión y esperanza...</p></div>
+    <div class="page" id="questionPage">
+      <div class="pregunta">¿Puedo ser tu novio? 💖</div>
+      <div class="controls">
+        <button id="yesBtn">¡Sí! 💕</button>
+        <button id="noBtn">No😅</button>
+      </div>
+    </div>
+    <div class="final-message" id="finalMessage">Te amo Yuritzy, por siempre 💜</div>
+    <div class="controls"><button id="nextBtn">Siguiente ➡️</button></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let starsArray = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Star {
+      constructor(){
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 1.5;
+        this.alpha = Math.random();
+        this.alphaChange = Math.random() * 0.02;
+      }
+      draw(){
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.restore();
+      }
+      update(){
+        this.alpha += this.alphaChange;
+        if(this.alpha <= 0 || this.alpha >= 1) this.alphaChange *= -1;
+        this.draw();
+      }
+    }
+
+    function initStars(){
+      starsArray = [];
+      for(let i=0;i<150;i++) starsArray.push(new Star());
+    }
+    initStars();
+
+    function animateStars(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      starsArray.forEach(star => star.update());
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    const pages = document.querySelectorAll('.page');
+    const nextBtn = document.getElementById('nextBtn');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const finalMessage = document.getElementById('finalMessage');
+    const questionPage = document.getElementById('questionPage');
+    let current = 0;
+
+    nextBtn.addEventListener('click', () => {
+      pages[current].classList.remove('active');
+      current++;
+      if (current < pages.length) pages[current].classList.add('active');
+      if (current === pages.length - 1) nextBtn.style.display = 'none';
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      // Desaparece pregunta y botones
+      questionPage.style.display = 'none';
+
+      // Muestra mensaje final
+      finalMessage.style.display = 'block';
+      finalMessage.scrollIntoView({behavior: 'smooth'});
+
+      // Agregar corazones
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+        heart.style.animationDuration = Math.random() * 4 + 3 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+
+      // Agregar pingüinos y conejos
+      const animals = ['🐧','🐇'];
+      for(let i=0;i<10;i++){
+        const animal = document.createElement('div');
+        animal.className = 'animal';
+        animal.innerText = animals[Math.floor(Math.random()*animals.length)];
+        animal.style.top = Math.random()*50 + 'vh';
+        animal.style.animationDuration = (5+Math.random()*5)+'s';
+        document.body.appendChild(animal);
+        setTimeout(()=>animal.remove(),15000);
+      }
+    });
+  </script>
+</body>
+</html>
